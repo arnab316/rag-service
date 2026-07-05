@@ -12,7 +12,7 @@ export class RagService {
     private embeddingService: EmbeddingService,
     private vectorStore: VectorStoreService,
     private llmService: LlmService,
-  ) {}
+  ) { }
 
   async ingest(rawText: string) {
     const chunks = chunkText(rawText);
@@ -29,12 +29,7 @@ export class RagService {
     const context = docs.map(d => d.content).join('\n---\n');
 
     const prompt = `Answer the question using only the context below. If the answer isn't in the context, say you don't know.
-
-Context:
-${context}
-
-Question:
-${query}`;
+Context:${context}Question:${query}`;
 
     const answer = await this.llmService.generate(prompt);
     return { answer, sourcesUsed: docs.length };
